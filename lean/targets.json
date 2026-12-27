@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-082759-6AE6-QuetNoncoprimeGaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "57055cb82a89b293a5feb8aefcd8c76de8a2e91395b577338f7c075c7827ec1d",
+      "source": {
+        "revision": "0f3b824f5f234d34725812a61b47c99d0e58a828",
+        "path": "README.md",
+        "sha256": "ffbd9357524ebf8ba0f3aa08675a4b16be65b84a74df5824bef91161a153592c",
+        "authors": [
+          "Leroy Quet"
+        ],
+        "locator": "Leroy Quet, OEIS A132425, revision nine, lines five and six, the recurrence and the question about its consecutive differences.",
+        "prior_credit": "Leroy Quet posed the question in OEIS A132425 and A132426 in 2007. Stefan Steinerberger extended the lists and supplied a program."
+      },
+      "reading": {
+        "en": {
+          "statement": "Set $a(1)=1$ and $a(2)=2$. For each $n\\ge3$, take the least integer $x>a(n-1)$ such that $\\gcd(x,a(n-1))>1$ and $x-a(n-1)$ differs from every $a(m)-a(m-1)$ with $2\\le m<n$. Set $a(n)=x$. Write $d(i)=a(i+1)-a(i)$ for $i\\ge1$.\n\nIs the sequence of differences $d(1),d(2),\\ldots$ a permutation of the positive integers? Equivalently, does every integer $t\\ge1$ occur as $d(i)$ for some $i\\ge1$?",
+          "title": "Do all positive gaps occur in Quet’s increasing sequence with noncoprime neighbors?",
+          "value": "Determine whether the least admissible next term eventually realizes every positive difference under the common factor condition."
+        },
+        "zh": {
+          "statement": "令 $a(1)=1$、$a(2)=2$。对每个 $n\\ge3$，选取满足以下条件的最小整数 $x>a(n-1)$。要求 $\\gcd(x,a(n-1))>1$，并且对所有 $2\\le m<n$ 都有 $x-a(n-1)\\ne a(m)-a(m-1)$。令 $a(n)=x$。对 $i\\ge1$，记 $d(i)=a(i+1)-a(i)$。\n\n相邻差组成的数列 $d(1),d(2),\\ldots$ 是正整数的一个排列吗？换言之，对每个正整数 $t$，是否都存在 $i\\ge1$ 使得 $d(i)=t$？",
+          "title": "Quet 的相邻项不互素递增数列中每个正整数都会成为相邻差吗？",
+          "value": "每次取符合公因数条件和差值条件的最小下一项，判断这样能否用遍所有正整数作为相邻差。"
+        }
+      }
+    }
+  }
 }
