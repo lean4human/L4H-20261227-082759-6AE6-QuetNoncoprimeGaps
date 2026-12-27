@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first seed is one. It is a value of the original sequence, not a recursion candidate.",
+      "clause": "first",
+      "conclusion": "Every function satisfying the rule begins at one, irrespective of gap coverage.",
+      "definitions": "The equality a zero equals one fixes the first term before recursion.",
+      "dependencies": "This initial equation requires no gcd, minimum, or difference constraint.",
+      "hypotheses": "The first seed is prescribed without asking for a common factor with any earlier item.",
+      "nonvacuity": "The Lean existence proof begins the well-founded construction with this value defined explicitly.",
+      "quantifiers": "The index zero in Lean is index one in the source list.",
+      "scope_and_credit": "The fixed OEIS definition and the program both fix the first seed as one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The values one and two have gcd one, which is permitted because they are initial seeds.",
+      "clause": "second",
+      "conclusion": "The second seed is two and yields a first gap of one with the first seed.",
+      "definitions": "The equality a one equals two initializes both subsequent recursion and the first difference.",
+      "dependencies": "The next admissible choice depends on the known second seed and the initialized gap list.",
+      "hypotheses": "The noncoprimality rule starts only at the following index, so these two seeds need not share a factor.",
+      "nonvacuity": "The checked next candidate is four, since three is coprime to two while four gives a new gap.",
+      "quantifiers": "The condition at Lean index one corresponds to the second term in the source.",
+      "scope_and_credit": "The second initial value is specified by Quet and preserved in Steinerberger's program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the preceding term would give zero and violates the strict inequality.",
+      "clause": "larger",
+      "conclusion": "Every new term strictly increases the list, and each consecutive difference is positive.",
+      "definitions": "Using Nat subtraction is faithful because the candidate must be greater than its predecessor.",
+      "dependencies": "The seed order and the strict bound in quetGapCandidate imply strict monotonicity.",
+      "hypotheses": "The current threshold a at n plus one is shared by the ordering, gcd, and difference conditions.",
+      "nonvacuity": "The first eligible new value is four, and later a sufficiently large multiple of the previous term is admissible.",
+      "quantifiers": "Each transition examines a natural candidate strictly larger than the previous natural term.",
+      "scope_and_credit": "This is Quet's original comparison. The source program tests integers in ascending order from the next value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At preceding value eight, gaps three and five are coprime to eight, while six shares factor two.",
+      "clause": "common",
+      "conclusion": "The gcd test can be applied to the proposed gap instead of the proposed next value by gcd invariance under addition.",
+      "definitions": "The strict inequality for the gcd is equivalent to noncoprimality since the preceding term is positive.",
+      "dependencies": "The exact arithmetic identity follows from gcd invariance under addition in Mathlib.",
+      "hypotheses": "The previous term is at least two after initialization. No gcd rule applies between the two seeds.",
+      "nonvacuity": "Any positive multiple of the current term shares at least that term as a common divisor.",
+      "quantifiers": "For each candidate use the gcd with exactly the preceding term, not all earlier values.",
+      "scope_and_credit": "The fixed entry requires noncoprimality. The related A089781 instead requires coprimality and uses five as term three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first recursive step the earlier gap list consists only of one, the difference between two and one.",
+      "clause": "new",
+      "conclusion": "Comparing a repeated gap to the later occurrence contradicts the corresponding admissibility clause.",
+      "definitions": "At the step defining a at n plus two, the defined prior gaps are exactly indices zero through n.",
+      "dependencies": "The finite interval through n represents precisely the comparisons in the source program's inner loop.",
+      "hypotheses": "The candidate difference is compared only with pairs whose endpoints precede the new term.",
+      "nonvacuity": "A gap larger than the maximum of the finite prefix avoids every earlier comparison.",
+      "quantifiers": "The earlier gap index i ranges over all natural i at most n.",
+      "scope_and_credit": "The natural reading excludes a difference with an undefined predecessor of a at index one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n zero, the tested next value is the source's third term and the only prior difference is one.",
+      "clause": "choice",
+      "conclusion": "Every computed next term satisfies the source conditions before comparison with alternatives.",
+      "definitions": "The rule substitutes the actual next term into order, gcd, and all earlier-gap tests together.",
+      "dependencies": "Well-founded recursion and a suitable multiple of the preceding term give a valid candidate at every step.",
+      "hypotheses": "The inequalities and no-repeat condition jointly define admissibility for each finite prefix.",
+      "nonvacuity": "Lean verified the prefix certificate and constructed an infinite run by taking a least witness at each step.",
+      "quantifiers": "For every natural n, the chosen term at n plus two must satisfy the full candidate predicate.",
+      "scope_and_credit": "The recurrence is Quet's. The exact matching finite scan is credited to Steinerberger.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At preceding value eight the first unused odd gaps fail the gcd test, so the minimum eligible gap is six.",
+      "clause": "minimum",
+      "conclusion": "Selecting the least admissible value gives the same terms as the source scan and fixes the sequence uniquely.",
+      "definitions": "Ordering candidate values is equivalent to ordering positive gaps because the previous term is fixed.",
+      "dependencies": "Confirmed candidate equivalence and the existence of a least natural witness justify the minimum construction.",
+      "hypotheses": "Only a valid candidate constrains the minimum. Reused gaps and candidates with gcd one do not.",
+      "nonvacuity": "I checked every smaller candidate at all seventy-one steps following the seeds in the companion prefix.",
+      "quantifiers": "Every natural candidate x at every recursive index is compared when its candidate predicate holds.",
+      "scope_and_credit": "The minimum is in the fixed source definition and is implemented by the increasing scan in the printed program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Gap one appears between the seeds. At ten thousand terms the least missing gap was two thousand twenty-seven.",
+      "clause": "permutation",
+      "conclusion": "The frozen target is equivalent to the gaps forming a permutation and also to every prime dividing arbitrarily late terms.",
+      "definitions": "The target expresses surjectivity onto the positive naturals of the difference of consecutive terms.",
+      "dependencies": "The recurrent-prime-divisors criterion follows from least choice and pairwise distinctness. A prime power gap forces its prime to divide the preceding term.",
+      "hypotheses": "Positivity and injectivity of gaps are consequences of the rule. The two seeds need no gcd premise.",
+      "nonvacuity": "Existence and uniqueness were checked in Lean without assuming coverage, so the question refers to a fixed total sequence.",
+      "quantifiers": "The conclusion ranges over every positive natural d and asks for a natural index witnessing that gap.",
+      "scope_and_credit": "Quet asked the same coverage question in the original and companion entries. No unrestricted answer was verified.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac9ded451dd171520dabf8c6367e545b7230b12c6c01594b0da85211a78326d0",
+  "repository": "lean4human/L4H-20261227-082759-6AE6-QuetNoncoprimeGaps",
+  "reviewer_operation": "site-review-Eq1ot3Zo5r3wAwrEzS9Nv3IBYS27nkSU2Lkp7lCT28w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses match the original two-seed recurrence, ordering, common divisor and earlier-gap conditions, always choosing the least admissible candidate. The final quantifier states precisely the original permutation question because the recurrence makes the gaps positive and pairwise distinct. This statement is also the question posed by the fixed companion edition.",
+  "source_digest": "ffbd9357524ebf8ba0f3aa08675a4b16be65b84a74df5824bef91161a153592c",
+  "target_id": "proposition"
+}
