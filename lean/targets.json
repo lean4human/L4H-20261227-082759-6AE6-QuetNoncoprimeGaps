@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "57055cb82a89b293a5feb8aefcd8c76de8a2e91395b577338f7c075c7827ec1d",
-      "source": {
-        "revision": "0f3b824f5f234d34725812a61b47c99d0e58a828",
-        "path": "README.md",
-        "sha256": "ffbd9357524ebf8ba0f3aa08675a4b16be65b84a74df5824bef91161a153592c",
-        "authors": [
-          "Leroy Quet"
-        ],
-        "locator": "Leroy Quet, OEIS A132425, revision nine, lines five and six, the recurrence and the question about its consecutive differences.",
-        "prior_credit": "Leroy Quet posed the question in OEIS A132425 and A132426 in 2007. Stefan Steinerberger extended the lists and supplied a program."
-      },
       "reading": {
         "en": {
           "statement": "Set $a(1)=1$ and $a(2)=2$. For each $n\\ge3$, take the least integer $x>a(n-1)$ such that $\\gcd(x,a(n-1))>1$ and $x-a(n-1)$ differs from every $a(m)-a(m-1)$ with $2\\le m<n$. Set $a(n)=x$. Write $d(i)=a(i+1)-a(i)$ for $i\\ge1$.\n\nIs the sequence of differences $d(1),d(2),\\ldots$ a permutation of the positive integers? Equivalently, does every integer $t\\ge1$ occur as $d(i)$ for some $i\\ge1$?",
@@ -35,7 +23,43 @@
           "title": "Quet 的相邻项不互素递增数列中每个正整数都会成为相邻差吗？",
           "value": "每次取符合公因数条件和差值条件的最小下一项，判断这样能否用遍所有正整数作为相邻差。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first two terms are exempt from the common factor test. Their gap one is already used when the third term is chosen. From the second term onward the current value is at least two. Its arbitrarily large multiples ensure that there are always unused admissible differences.",
+        "correspondence": {
+          "conclusion": "Every positive integer occurs as a difference between two consecutive terms.",
+          "correspondence": "The candidate at index n plus two is compared with the value at index n plus one. The comparison includes every earlier gap through the pair starting at index n. Strict increase makes natural subtraction exact. Minimality fixes a unique sequence, and distinctness reduces the permutation question to coverage of the gaps.",
+          "definitions": "Natural indices begin at zero for the first term. The two initial values are fixed. Every later candidate exceeds the current value. Only positive differences are requested.",
+          "hypotheses": "Set $a(1)=1$ and $a(2)=2$. For each $n\\ge3$, take the least integer $x>a(n-1)$ such that $\\gcd(x,a(n-1))>1$ and $x-a(n-1)$ differs from every $a(m)-a(m-1)$ with $2\\le m<n$. Set $a(n)=x$. Write $d(i)=a(i+1)-a(i)$ for $i\\ge1$.",
+          "reviewer": "site-review-Eq1ot3Zo5r3wAwrEzS9Nv3IBYS27nkSU2Lkp7lCT28w",
+          "scope": "The first two terms are exempt from the common factor test. Their gap one is already used when the third term is chosen. From the second term onward the current value is at least two. Its arbitrarily large multiples ensure that there are always unused admissible differences.",
+          "source_statement": "Set $a(1)=1$ and $a(2)=2$. For each $n\\ge3$, take the least integer $x>a(n-1)$ such that $\\gcd(x,a(n-1))>1$ and $x-a(n-1)$ differs from every $a(m)-a(m-1)$ with $2\\le m<n$. Set $a(n)=x$. Write $d(i)=a(i+1)-a(i)$ for $i\\ge1$.\n\nIs the sequence of differences $d(1),d(2),\\ldots$ a permutation of the positive integers? Equivalently, does every integer $t\\ge1$ occur as $d(i)$ for some $i\\ge1$?"
+        },
+        "dependencies": "Natural numbers, greatest common divisors, differences and order.",
+        "domains": "Natural indices begin at zero for the first term. The two initial values are fixed. Every later candidate exceeds the current value. Only positive differences are requested.",
+        "evidence": {
+          "audit_sha256": "b1982bdf3cc4e4129f41d93d67b446bcebb77ad927361bff1f60955552f07de3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ac9ded451dd171520dabf8c6367e545b7230b12c6c01594b0da85211a78326d0"
+        },
+        "nonvacuity": "The first five terms are one, two, four, eight and fourteen. The first four gaps are one, two, four and six.",
+        "preparer": "site-publication-0f3b824f5f234d34725812a61b47c99d0e58a828",
+        "reviewer": "site-review-Eq1ot3Zo5r3wAwrEzS9Nv3IBYS27nkSU2Lkp7lCT28w",
+        "source_sha256": "ffbd9357524ebf8ba0f3aa08675a4b16be65b84a74df5824bef91161a153592c",
+        "target_digest": "57055cb82a89b293a5feb8aefcd8c76de8a2e91395b577338f7c075c7827ec1d"
+      },
+      "source": {
+        "authors": [
+          "Leroy Quet"
+        ],
+        "locator": "Leroy Quet, OEIS A132425, revision nine, lines five and six, the recurrence and the question about its consecutive differences.",
+        "path": "README.md",
+        "prior_credit": "Leroy Quet posed the question in OEIS A132425 and A132426 in 2007. Stefan Steinerberger extended the lists and supplied a program.",
+        "revision": "0f3b824f5f234d34725812a61b47c99d0e58a828",
+        "sha256": "ffbd9357524ebf8ba0f3aa08675a4b16be65b84a74df5824bef91161a153592c"
+      },
+      "state": "ready",
+      "target_digest": "57055cb82a89b293a5feb8aefcd8c76de8a2e91395b577338f7c075c7827ec1d"
     }
   }
 }
